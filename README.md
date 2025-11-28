@@ -10,17 +10,18 @@ pip install -r requirements.txt
 
 ## Usage
 
-### Command Line
+### Running the Script
 
 ```bash
-# Basic usage
-python gtts_downloader.py "Hello, how are you?"
+python gtts_downloader.py
+```
 
-# Specify language and output file
-python gtts_downloader.py "Hola, ¿cómo estás?" -l es -o spanish.mp3
+The script will prompt you to enter text. The audio file will be saved with the input text as the filename (in lowercase).
 
-# Slow speech
-python gtts_downloader.py "Hello, how are you?" -s -o slow_output.mp3
+**Example:**
+```
+Enter the text for audio conversion: Hello
+Audio saved to: hello.mp3
 ```
 
 ### As a Module
@@ -28,18 +29,10 @@ python gtts_downloader.py "Hello, how are you?" -s -o slow_output.mp3
 ```python
 from gtts import gTTS
 
-tts = gTTS(text="Hello, how are you?", lang='en')
-tts.save("output.mp3")
+text = "Hello"
+tts = gTTS(text=text, lang='en')
+tts.save(text.lower() + ".mp3")
 ```
-
-### Options
-
-| Option | Description |
-|--------|-------------|
-| `text` | Text to convert to speech (required) |
-| `-l, --lang` | Language code (default: en) |
-| `-o, --output` | Output filename (default: output.mp3) |
-| `-s, --slow` | Speak slowly |
 
 ### Supported Languages
 
